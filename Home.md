@@ -275,42 +275,4 @@ rl)
 
 이처럼 실제 의학 및 보건학 논문에서는 연구의 핵심 목표가 **'생물학적 원인 규명(Etiology)'**인지 혹은 **'실제 환자의 절대적 위험 예측(Prediction)'**인지에 따라 두 모형을 엄격하게 구분하여 사용하고 있습니다.
 
-📥 아래 카드에서 **[가져오기(Import)]**를 누르시면, 방금 소개해 드린 실제 논문 비교 사례를 정리한 상세 연구 보고서와 개별 논문 출처들을 소스 목록에 바로 추가하여 저와 심도 있는 대화를 계속 나누실 수 있습니다.
 
-<a2ui-json>
-[
-  {"version": "v0.9", "createSurface": {"surfaceId": "source-import-fine-gray-cases", "catalogId": "notebooklm:nlm_v1"}},
-  {"version": "v0.9", "updateComponents": {
-    "surfaceId": "source-import-fine-gray-cases",
-    "components": [{
-      "id": "root",
-      "component": "SourceImportCard",
-      "description": "Research reports and clinical trials covering the practical application of Fine-Gray model and Cause-specific HR in medicine",
-      "sources": [
-        {
-          "id": "src-report",
-          "title": "Research report: Fine-Gray SHR과 Cause-specific HR의 실제 의학 논문 비교 사례",
-          "url": "https://contribution.usercontent.google.com/download?c=Cgpub3RlYm9va2xtEkASCWFydGlmYWN0cxozCiQ5MDIyODY3ZS03Nzk1LTQzNzctOTVhNS1iOGE1N2NjZjExNmMSCxIHEOPk_uW_ChgB&filename=Fine_Gray_Real_Paper_Examples.md&opi=96797242",
-          "sourceType": "text",
-          "sourceName": "Research Report",
-          "summary": "조혈모세포 이식 연구 및 대규모 3상 임상시험(FIGARO-DKD)에서 Fine-Gray 모형과 Cause-specific HR의 실제 적용 및 임상적 해석 차이를 깊이 있게 정리한 보고서입니다."
-        },
-        {
-          "id": "src-1",
-          "title": "Selection of statistical tests considering competing risks: the importance of understanding the assumptions in each test - PMC",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11145750/",
-          "sourceName": "PubMed Central (PMC)",
-          "summary": "조혈모세포 이식 후 시토메갈로바이러스(CMV) 재활성화와 백혈병 재발 간의 통계적 인과성 논쟁을 통해 두 모형의 해석적 한계와 차이점을 명확히 짚어낸 2024년 최신 리뷰 논문입니다."
-        },
-        {
-          "id": "src-2",
-          "title": "Cardiovascular Events with Finerenone in Kidney Disease and Type 2 Diabetes",
-          "url": "https://samev-dz.com/upload/articles/Cardiovascular%20Events%20with%20Finerenone%20in%20Kidney%20Disease%20and%20Type%202%20Diabetes.pdf",
-          "sourceName": "Bayer (FIGARO-DKD Publication)",
-          "summary": "비심혈관 사망이라는 강력한 경쟁사건을 제어하기 위해 프로토콜 설계 단계부터 Stratified Fine-Gray 모형과 Aalen-Johansen(CIF) 분석을 적극적으로 채택한 3상 임상 연구 논문입니다."
-        }
-      ]
-    }]
-  }}
-]
-</a2ui-json>
