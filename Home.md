@@ -58,3 +58,122 @@ Welcome to the survival wiki!
 <p>이처럼 숫자가 다르게 나오는 것은 오류가 아니며, 두 모형이 위험집합을 다르게 정의하여 각각 다른 임상적 질문에 답하고 있기 때문입니다.</p>
 <hr>
 <p>📊 소스에 제시된 <strong>10명의 가상 환자 임상 데이터</strong>를 토대로, 시간의 흐름에 따라 두 모형의 <strong>'위험집합(Risk Set)'이 구체적으로 어떻게 다르게 구성되는지</strong> 손계산 원리로 직접 확인해 보고 싶으신가요?</p></body></html>
+<html><head></head><body><p>네, 소스에 제시된 <strong>10명의 가상 환자 임상 데이터</strong>를 통해 시간의 흐름에 따라 **Cause-specific HR(일반 Cox)**과 <strong>Fine-Gray SHR</strong>의 분모(위험집합)가 구체적으로 어떻게 다르게 구성되는지 직접 확인해 보겠습니다.</p>
+<p>우선, 소스에 기록된 10명의 가상 환자 데이터는 다음과 같습니다.</p>
+<h3>📊 10명의 가상 환자 원시 데이터</h3>
+<ul>
+<li><strong>관심사건</strong>: D (Event of Interest)</li>
+<li><strong>경쟁사건</strong>: C (Competing Event)</li>
+</ul>
+
+환자 | 군 구분 | 사건 발생 시간(t) | 최종 임상 결과
+-- | -- | -- | --
+A1 | 치료군 | 1 | 관심사건 (D)
+A2 | 치료군 | 2 | 경쟁사건 (C)
+A3 | 치료군 | 3 | 관심사건 (D)
+A4 | 치료군 | 4 | 중도절단 (Censor)
+A5 | 치료군 | 5 | 관심사건 (D)
+B1 | 대조군 | 1 | 관심사건 (D)
+B2 | 대조군 | 2 | 경쟁사건 (C)
+B3 | 대조군 | 3 | 관심사건 (D)
+B4 | 대조군 | 4 | 경쟁사건 (C)
+B5 | 대조군 | 5 | 중도절단 (Censor)
+
+
+<hr>
+<p>이제 시간이 흘러감에 따라, 각 시점별로 두 분석 모형이 <strong>"위험집합(분모)"을 어떻게 다르게 구성하는지</strong> 단계별로 추적해 보겠습니다.</p>
+<h3>⏱️ 시간 1 (t = 1)</h3>
+<ul>
+<li><strong>발생 사건</strong>: 치료군의 <strong>A1</strong>, 대조군의 <strong>B1</strong>에게 <strong>관심사건(D)</strong> 발생.</li>
+<li><strong>위험집합(Risk Set) 비교</strong>:
+<ul>
+<li><strong>Cause-specific HR</strong>: 두 군 모두 최초 상태이므로 각각 5명 전체가 위험집합에 들어갑니다.
+<ul>
+<li>치료군 분모 (5명): <code>{A1, A2, A3, A4, A5}</code></li>
+<li>대조군 분모 (5명): <code>{B1, B2, B3, B4, B5}</code></li>
+</ul>
+</li>
+<li><strong>Fine-Gray SHR</strong>: 최초 상태이므로 구성이 동일합니다.
+<ul>
+<li>치료군 분모 (5명): <code>{A1, A2, A3, A4, A5}</code></li>
+<li>대조군 분모 (5명): <code>{B1, B2, B3, B4, B5}</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3>⏱️ 시간 2 (t = 2)</h3>
+<ul>
+<li><strong>발생 사건</strong>: 치료군의 <strong>A2</strong>, 대조군의 <strong>B2</strong>에게 <strong>경쟁사건(C)</strong> 발생.</li>
+<li><strong>위험집합(Risk Set) 비교</strong>:
+<ul>
+<li>t=1에서 관심사건이 이미 발생한 A1과 B1은 양쪽 모형 모두에서 위험집합(분모)에서 제외됩니다.</li>
+<li><strong>Cause-specific HR</strong>: 남아있는 환자 4명이 위험집합이 됩니다.
+<ul>
+<li>치료군 분모 (4명): <code>{A2, A3, A4, A5}</code></li>
+<li>대조군 분모 (4명): <code>{B2, B3, B4, B5}</code></li>
+</ul>
+</li>
+<li><strong>Fine-Gray SHR</strong>: 구성이 동일합니다.
+<ul>
+<li>치료군 분모 (4명): <code>{A2, A3, A4, A5}</code></li>
+<li>대조군 분모 (4명): <code>{B2, B3, B4, B5}</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3>⏱️ 시간 3 (t = 3) — 결정적인 차이 발생! ⭐</h3>
+<ul>
+<li><strong>발생 사건</strong>: 치료군의 <strong>A3</strong>, 대조군의 <strong>B3</strong>에게 <strong>관심사건(D)</strong> 발생.</li>
+<li><strong>위험집합(Risk Set) 비교</strong>:
+<ul>
+<li><strong>t=2에서 경쟁사건을 겪은 A2와 B2를 어떻게 다룰 것인가</strong>에서 두 통계 기법의 운명이 갈립니다.</li>
+<li><strong>Cause-specific HR</strong>: 경쟁사건이 발생한 A2, B2를 일반 중도절단(Censoring)으로 처리하여 <strong>위험집합에서 완전히 제외</strong>해 버립니다.
+<ul>
+<li>치료군 분모 (<strong>3명</strong>): <code>{A3, A4, A5}</code></li>
+<li>대조군 분모 (<strong>3명</strong>): <code>{B3, B4, B5}</code></li>
+<li><em>결과</em>: 분모가 3명이므로, 이번 시점에서 관심사건이 발생할 조건부 확률(순간 위험)은 각 군당 **1/3 (33.3%)**이 됩니다.</li>
+</ul>
+</li>
+<li><strong>Fine-Gray SHR</strong>: 경쟁사건을 겪은 A2, B2는 이미 관심사건을 겪을 기회가 박탈되었음에도 불구하고, <strong>준분포 위험집합(Subdistribution Risk Set)에 끝까지 남겨둡니다</strong>.
+<ul>
+<li>치료군 분모 (<strong>4명</strong>): <code>{A2, A3, A4, A5}</code></li>
+<li>대조군 분모 (<strong>4명</strong>): <code>{B2, B3, B4, B5}</code></li>
+<li><em>결과</em>: 분모에 경쟁사건 대상자가 누적되어 4명이 유지되므로, 이번 시점에서 사건이 발생할 조건부 확률은 각 군당 **1/4 (25.0%)**로 더 낮아집니다.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3>⏱️ 시간 4 (t = 4)</h3>
+<ul>
+<li><strong>발생 사건</strong>: 치료군 <strong>A4</strong>는 <strong>실제 중도절단(Censor)</strong> 처리되고, 대조군 <strong>B4</strong>는 <strong>경쟁사건(C)</strong> 발생.</li>
+<li><strong>위험집합(Risk Set) 비교</strong>:
+<ul>
+<li><strong>Cause-specific HR</strong>:
+<ul>
+<li>치료군 분모 (<strong>2명</strong>): <code>{A4, A5}</code> (A3 제외)</li>
+<li>대조군 분모 (<strong>2명</strong>): <code>{B4, B5}</code> (B3 제외)</li>
+</ul>
+</li>
+<li><strong>Fine-Gray SHR</strong>: <strong>실제 일반 중도절단</strong>된 A4는 위험집합에서 제외되지만, <strong>경쟁사건</strong> 발생자인 A2, B2는 여전히 위험집합에 살아남아 분모를 채웁니다.
+<ul>
+<li>치료군 분모 (<strong>3명</strong>): <code>{A2, A4, A5}</code> (경쟁사건 A2 유지, 관심사건 A3 제외)</li>
+<li>대조군 분모 (<strong>3명</strong>): <code>{B2, B4, B5}</code> (경쟁사건 B2 유지, 관심사건 B3 제외)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3>🔍 요약해보면</h3>
+<ul>
+<li><strong>Cause-specific HR</strong>은 경쟁사건을 일반 중도절단으로 보고 위험집합에서 계속 지워나가기 때문에, <strong>분모가 너무 빠르게 작아져 순간적인 위험이 과대평가되는 경향</strong>이 있습니다.</li>
+<li><strong>Fine-Gray SHR</strong>은 경쟁사건 발생 환자를 분모에 '유령'처럼 유지시켜 둠으로써, 실제 임상 상황에서 누적발생률(CIF)이 불어나는 **현실적인 상대 속도(SHR)**를 정교하게 짚어내 줍니다.</li>
+</ul>
+<p>이렇듯 두 기법은 분모를 쌓아 올리는 통계적 정의 자체가 다르기 때문에 최종 분석 결과(HR vs SHR) 역시 다르게 도출되는 것이 완벽히 정상입니다.</p>
+<p>💡 이어서 이 10명 데이터를 바탕으로 구체적인 <strong>누적발생률(CIF)을 한 단계씩 손으로 계산해 나가는 과정</strong>을 살펴볼까요, 아니면 실제 임상 데이터처럼 중도절단 시점이 다를 때 Fine-Gray 모형이 사용하는 <strong>'역확률 가중치(Weight)'의 비밀</strong>에 대해 알아볼까요?</p></body></html>
