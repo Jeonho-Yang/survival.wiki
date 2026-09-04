@@ -1,5 +1,5 @@
 Welcome to the survival wiki!
-<html><head></head><body><p>**SHR(Subdistribution Hazard Ratio, 준분포 위험비)**과 **Cause-specific HR(원인특이 위험비)**의 가장 핵심적인 차이는 **"대답하고자 하는 질문"**과 **"경쟁사건이 발생한 환자를 분석 시 위험집합(분모)에서 어떻게 다루는가"**에 있습니다.</p>
+<html><head></head><body><p>*# ***SHR(Subdistribution Hazard Ratio, 준분포 위험비)**과 **Cause-specific HR(원인특이 위험비)**의 가장 핵심적인 차이는** **"대답하고자 하는 질문"**과 **"경쟁사건이 발생한 환자를 분석 시 위험집합(분모)에서 어떻게 다루는가"**에 있습니다.</p>
 <p>이를 이해하기 쉽도록 네 가지 관점으로 나누어 비교해 드리겠습니다.</p>
 <hr>
 <h3>1. 근본적인 질문과 해석의 차이</h3>
